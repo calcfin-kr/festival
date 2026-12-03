@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "festival",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // 자기 자신 참조 (이름은 위 name과 같아야 함) — https://opennext.js.org/cloudflare/caching
+    { "binding": "WORKER_SELF_REFERENCE", "service": "festival" }
+  ],
+  "r2_buckets": [
+    // 페이지·데이터 캐시 저장소. 배포 전에 Cloudflare 대시보드 R2에서 같은 이름으로 버킷을 만들어 주세요.
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "festival-opennext-cache" }
+  ],
+  "images": {
+    // next/image 최적화 (Cloudflare Images)
+    "binding": "IMAGES"
+  },
+  "observability": { "enabled": true }
+}
