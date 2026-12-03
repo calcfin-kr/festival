@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
-        {/* 구글 애드센스 — NEXT_PUBLIC_ADSENSE_CLIENT가 있을 때만 (자동 광고는 애드센스 관리 화면에서 켜고 끔) */}
+        {/* 구글 애드센스 — ADSENSE_CLIENT가 있을 때만 (자동 광고는 애드센스 관리 화면에서 켜고 끔) */}
         {ADSENSE_CLIENT && (
           <Script
             async

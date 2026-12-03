@@ -15,7 +15,7 @@ export default async function MapPage() {
       <FestivalMap
         festivals={feed.items}
         today={feed.today}
-        kakaoKey={process.env.NEXT_PUBLIC_KAKAO_MAP_KEY ?? ""}
+        kakaoKey={process.env.KAKAO_MAP_KEY ?? process.env.NEXT_PUBLIC_KAKAO_MAP_KEY ?? ""}
         showDevHelp={process.env.NODE_ENV !== "production"}
       />
     </main>

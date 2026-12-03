@@ -90,7 +90,7 @@ export default function FestivalMap({
           reason = e instanceof Error ? e.message : String(e);
         }
       } else {
-        reason = "NEXT_PUBLIC_KAKAO_MAP_KEY 미설정";
+        reason = "KAKAO_MAP_KEY 미설정";
       }
       if (!engine) engine = await createOsmEngine(container, onMapClick);
       if (cancelled) {
