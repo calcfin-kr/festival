@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   description: SITE.description,
   keywords: ["축제", "행사", "체험", "여행", "지역축제", "축제일정"],
   openGraph: { title: SITE.name, description: SITE.description, type: "website", locale: "ko_KR" },
+  // 구글 서치 콘솔 소유 확인 (www.jssnm.co.kr)
+  verification: { google: "OVWT2bjnejx9k5NZcDfNWwIgfumhz96KPE-1ORDpq2A" },
   // 애드센스 사이트 소유 확인용 메타 태그
   ...(ADSENSE_CLIENT ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
 };
