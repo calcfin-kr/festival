@@ -4,9 +4,9 @@ export const SITE = {
   tagline: "대한민국 축제·여행 정보",
   description: "전국 축제 일정과 체험·여행 정보를 한눈에 확인하세요.",
   // 운영 정보 — 실제 값으로 바꿔 주세요. 비어 있으면 화면에 "(준비 중)"으로 표시됩니다.
-  operator: "",
-  contactEmail: "",
-  privacyOfficer: "",
+  operator: "최문영",
+  contactEmail: "jssnm9952@gmail.com",
+  privacyOfficer: "최문영",
   policyDate: "2026-12-03", // 약관·방침 시행일
 };
 
