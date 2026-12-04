@@ -299,11 +299,24 @@ function buildBubble(f: Festival, onOpen: () => void, onClose: () => void) {
   open.className = "mt-2 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white hover:bg-brand-dark";
   open.onclick = (e) => { e.stopPropagation(); onOpen(); };
 
+  // 카카오맵 길찾기 (새 창, 상세 페이지와 같은 링크 형식)
+  const route = document.createElement("a");
+  route.href = `https://map.kakao.com/link/to/${encodeURIComponent(f.eventPlace || f.title)},${f.lat},${f.lng}`;
+  route.target = "_blank";
+  route.rel = "noopener noreferrer";
+  route.textContent = "🚗 길찾기";
+  route.className = "mt-2 rounded-full border border-line px-3 py-1 text-xs font-bold text-ink hover:bg-soft";
+  route.onclick = (e) => e.stopPropagation();
+
+  const actions = document.createElement("div");
+  actions.className = "flex flex-wrap gap-1.5";
+  actions.append(open, route);
+
   // 말풍선 꼬리
   const tail = document.createElement("span");
   tail.className = "absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-line bg-surface";
 
-  box.append(close, title, meta, open, tail);
+  box.append(close, title, meta, actions, tail);
   return box;
 }
 
