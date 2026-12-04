@@ -301,7 +301,7 @@ function buildBubble(f: Festival, onOpen: () => void, onClose: () => void) {
 
   // 카카오맵 길찾기 (새 창, 상세 페이지와 같은 링크 형식)
   const route = document.createElement("a");
-  route.href = `https://map.kakao.com/link/to/${encodeURIComponent(f.eventPlace || f.title)},${f.lat},${f.lng}`;
+  route.href = `https://map.kakao.com/link/to/${encodeURIComponent(f.title)},${f.lat},${f.lng}`;
   route.target = "_blank";
   route.rel = "noopener noreferrer";
   route.textContent = "🚗 길찾기";
