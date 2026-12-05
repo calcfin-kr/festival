@@ -9,6 +9,7 @@ export default function Footer() {
     <footer className="mt-10 border-t border-line bg-soft">
       <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-muted">
         <nav className="flex flex-wrap gap-x-4 gap-y-1 font-semibold text-ink">
+          <Link href="/guide">여행 가이드</Link>
           <Link href="/terms">서비스 이용약관</Link>
           <Link href="/privacy">개인정보 처리방침</Link>
           <Link href="/copyright">저작권정책</Link>

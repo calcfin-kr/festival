@@ -4,6 +4,7 @@ import FestivalCard from "@/components/FestivalCard";
 import HeroSlider from "@/components/HeroSlider";
 import NearbyFestivals from "@/components/NearbyFestivals";
 import SectionHeader from "@/components/SectionHeader";
+import { GUIDES } from "@/data/guides";
 import { categories } from "@/data/home";
 import { AREAS } from "@/lib/regions";
 import PhotoFill from "@/components/PhotoFill";
@@ -164,6 +165,26 @@ export default async function Home() {
             </Link>
           ))}
         </Carousel>
+      </section>
+
+      <Divider />
+
+      {/* 여행 가이드 (직접 쓴 글) */}
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <SectionHeader title="축제 여행 가이드" sub="축제를 더 즐겁게 다녀오는 방법을 정리했어요" href="/guide" />
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {GUIDES.slice(0, 3).map((g) => (
+            <li key={g.slug}>
+              <Link href={`/guide/${g.slug}`} className="flex h-full gap-3 rounded-2xl border border-line p-4 transition hover:-translate-y-1 hover:shadow-md">
+                <span aria-hidden className="text-2xl">{g.emoji}</span>
+                <span>
+                  <span className="block font-bold text-ink">{g.title}</span>
+                  <span className="mt-1 block text-sm text-muted line-clamp-2">{g.summary}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   );

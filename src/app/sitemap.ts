@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/data/guides";
 import { NOTICES } from "@/data/notices";
 import { SITE_URL } from "@/lib/ads";
 import { EXPERIENCE_CATEGORIES } from "@/lib/experience";
@@ -24,6 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...EXPERIENCE_CATEGORIES.map((c) => page(`/experience/${c.slug}`, 0.6)),
     ...AREAS.map((a) => page(`/experience/area/${a.slug}`, 0.6)),
     ...feed.items.map((f) => page(`/festival/${f.id}`, 0.7)),
+    page("/guide", 0.8),
+    ...GUIDES.map((g) => ({ ...page(`/guide/${g.slug}`, 0.7), lastModified: g.date })),
     page("/notice", 0.4),
     ...NOTICES.map((n) => ({ ...page(`/notice/${n.id}`, 0.3), lastModified: n.date })),
     page("/contact", 0.3),
