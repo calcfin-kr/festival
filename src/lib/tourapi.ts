@@ -195,8 +195,13 @@ export async function getFestivals(): Promise<FestivalFeed> {
   const month = kst.getUTCMonth() + 1;
   const todayDash = toDash(today);
 
+  // 실제 사이트(production)에는 임시 데이터를 절대 내보내지 않음 — 실패하면 오류를 던져서
+  // 배포(빌드)가 실패하게 하고, Vercel은 직전 정상 배포를 그대로 유지함
+  const isProd = process.env.NODE_ENV === "production";
+
   const key = getKey();
   if (!key) {
+    if (isProd) throw new Error("TOUR_API_KEY 미설정 — 실제 사이트에는 임시 데이터를 내보내지 않습니다");
     cacheLife("minutes");
     return { items: sortUpcomingFirst(withCustom(mockFestivals, todayDash), todayDash), source: "mock", month, today: todayDash, error: "TOUR_API_KEY 미설정" };
   }
@@ -221,6 +226,7 @@ export async function getFestivals(): Promise<FestivalFeed> {
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("[tourapi]", msg);
+    if (isProd) throw e;
     cacheLife("minutes"); // 실패 시 짧게 캐시하고 곧 다시 시도
     return { items: sortUpcomingFirst(withCustom(mockFestivals, todayDash), todayDash), source: "mock", month, today: todayDash, error: msg };
   }
@@ -322,6 +328,7 @@ export async function getFestivalDetail(id: string): Promise<FestivalDetail | nu
   // 키가 없거나 임시 데이터 ID(f1 …)면 임시 데이터로 대체
   if (!key || !/^\d+$/.test(id)) {
     cacheLife("minutes");
+    if (process.env.NODE_ENV === "production") return null; // 실제 사이트에선 임시 축제 페이지 없음 (404)
     const m = mockFestivals.find((f) => f.id === id);
     return m ? { ...m, address: m.place, images: [], overview: "임시 데이터입니다. TourAPI 키를 설정하면 실제 축제 정보가 표시됩니다." } : null;
   }
