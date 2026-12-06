@@ -64,7 +64,7 @@ export type PlacePage = { items: Place[]; total: number; page: number; totalPage
  */
 export async function getPlaces(slug: string, region: string, page: number): Promise<PlacePage | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("tour");
 
   const cat = findCategory(slug);
   const key = getKey();
@@ -115,7 +115,7 @@ export async function getPlaces(slug: string, region: string, page: number): Pro
 /** 카테고리별 건수 (전국, 대표이미지 있는 항목 기준). 랜딩 페이지 표시용 */
 export async function getCategoryCounts(): Promise<Record<string, number>> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("tour");
   const key = getKey();
   if (!key) return {};
   const entries = await Promise.all(
@@ -177,7 +177,7 @@ export async function getPlaceDetail(id: string): Promise<PlaceDetail | null> {
   );
   const c = common.items[0];
   if (!c) {
-    cacheLife("hours");
+    cacheLife("tour");
     return null;
   }
 
@@ -204,7 +204,7 @@ export async function getPlaceDetail(id: string): Promise<PlaceDetail | null> {
   add(c.firstimage, c.firstimage2, c.cpyrhtDivCd);
   for (const img of images.items) add(img.originimgurl, img.smallimageurl, img.cpyrhtDivCd);
 
-  cacheLife("hours");
+  cacheLife("tour");
   return {
     ...toPlace(c, 0),
     address: [c.addr1, c.addr2].filter(Boolean).join(" "),
@@ -236,10 +236,11 @@ export async function getLocalSpots(region: string, signgu: string[] | undefined
       .flatMap((r) => r.items)
       .sort((a, b) => (b.modifiedtime ?? "").localeCompare(a.modifiedtime ?? ""))
       .slice(0, count);
-    cacheLife("hours");
+    cacheLife("tour");
     return { items: merged.map((r, i) => toPlace(r, i)), total: results.reduce((n, r) => n + r.totalCount, 0) };
   } catch (e) {
     console.error("[tourapi]", e instanceof Error ? e.message : e);
+    if (process.env.NODE_ENV === "production") throw e; // 실제 사이트: 예전 데이터 유지
     cacheLife("minutes");
     return { items: [], total: 0 };
   }
@@ -262,7 +263,7 @@ export async function searchPlaces(keyword: string, page: number): Promise<Place
       numOfRows: String(PLACE_PAGE_SIZE),
       pageNo: String(page),
     });
-    cacheLife("hours");
+    cacheLife("tour");
     return {
       items: items.map((r, i) => toPlace(r, i)),
       total: totalCount,

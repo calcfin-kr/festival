@@ -221,7 +221,7 @@ export async function getFestivals(): Promise<FestivalFeed> {
       .map(normalize)
       .filter((f) => f.start && f.end);
 
-    cacheLife("hours");
+    cacheLife("tour");
     return { items: sortUpcomingFirst(withCustom(list, todayDash), todayDash), source: "tourapi", month, today: todayDash };
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
@@ -303,7 +303,7 @@ export async function getFestivalDetail(id: string): Promise<FestivalDetail | nu
 
   // 직접 등록한 축제 (끝난 축제도 상세는 보여줌)
   if (id.startsWith(CUSTOM_PREFIX)) {
-    cacheLife("hours");
+    cacheLife("tour");
     const all = validCustom();
     const i = all.findIndex((c) => CUSTOM_PREFIX + c.id === id);
     if (i < 0) return null;
@@ -341,7 +341,7 @@ export async function getFestivalDetail(id: string): Promise<FestivalDetail | nu
     ]);
     const c = common.items[0];
     if (!c) {
-      cacheLife("hours");
+      cacheLife("tour");
       return null;
     }
     const i = intro.items[0] ?? {};
@@ -356,7 +356,7 @@ export async function getFestivalDetail(id: string): Promise<FestivalDetail | nu
     add(c.firstimage, c.firstimage2, c.cpyrhtDivCd);
     for (const img of images.items) add(img.originimgurl, img.smallimageurl, img.cpyrhtDivCd);
 
-    cacheLife("hours");
+    cacheLife("tour");
     return {
       ...base,
       title: cleanText(c.title) ?? c.title,
