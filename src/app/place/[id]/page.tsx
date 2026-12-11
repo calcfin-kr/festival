@@ -8,7 +8,7 @@ import Gallery from "@/components/Gallery";
 import SectionHeader from "@/components/SectionHeader";
 import ShareButton from "@/components/ShareButton";
 import { getPlaceDetail } from "@/lib/places";
-import { getFestivals } from "@/lib/tourapi";
+import { getFestivalsSafe } from "@/lib/tourapi";
 
 export async function generateMetadata({ params }: PageProps<"/place/[id]">): Promise<Metadata> {
   "use cache";
@@ -31,7 +31,7 @@ export default function PlacePage({ params }: PageProps<"/place/[id]">) {
 
 async function PlaceDetailView({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [p, feed] = await Promise.all([getPlaceDetail(id), getFestivals()]);
+  const [p, feed] = await Promise.all([getPlaceDetail(id), getFestivalsSafe()]);
   if (!p) notFound();
 
   const nearbyFestivals = feed.items.filter((f) => f.region === p.region).slice(0, 10);

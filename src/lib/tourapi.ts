@@ -8,7 +8,7 @@ const BASE = "https://apis.data.go.kr/B551011/KorService2";
 
 export type FestivalFeed = {
   items: Festival[];
-  source: "tourapi" | "mock";
+  source: "tourapi" | "mock" | "unavailable"; // unavailable: TourAPI 일시 오류 (실제 사이트에서 빈 목록으로 대체)
   month: number; // 기준 월 (KST)
   today: string; // YYYY-MM-DD (KST)
   error?: string;
@@ -186,9 +186,13 @@ function withCustom(list: Festival[], today: string) {
   return [...list, ...extra];
 }
 
-/** 오늘(KST) 기준 진행 중이거나 예정된 축제 목록. 1시간 단위로 캐시합니다. */
+/**
+ * 오늘(KST) 기준 진행 중이거나 예정된 축제 목록. 하루 1번 새로 받음 (cacheLife "tour").
+ * "use cache: remote" — 서버 여러 대가 같은 캐시를 함께 써서 TourAPI 호출을 줄임
+ * (Vercel은 요청마다 다른 서버가 뜰 수 있어 일반 "use cache"만으로는 매번 다시 호출됨)
+ */
 export async function getFestivals(): Promise<FestivalFeed> {
-  "use cache";
+  "use cache: remote";
 
   const kst = new Date(Date.now() + 9 * 3600_000);
   const today = kst.toISOString().slice(0, 10).replaceAll("-", "");
@@ -229,6 +233,28 @@ export async function getFestivals(): Promise<FestivalFeed> {
     if (isProd) throw e;
     cacheLife("minutes"); // 실패 시 짧게 캐시하고 곧 다시 시도
     return { items: sortUpcomingFirst(withCustom(mockFestivals, todayDash), todayDash), source: "mock", month, today: todayDash, error: msg };
+  }
+}
+
+/**
+ * 요청마다 그려지는 페이지(축제 목록 필터, 축제·관광지 상세, 검색)용.
+ * TourAPI가 실패하면 오류 화면 대신 빈 목록을 돌려줌 — 임시(가짜) 축제는 보여주지 않음.
+ * 빌드 중 실패는 그대로 실패시켜서 Vercel이 직전 정상 배포를 유지하게 함.
+ */
+export async function getFestivalsSafe(): Promise<FestivalFeed> {
+  try {
+    return await getFestivals();
+  } catch (e) {
+    if (process.env.NEXT_PHASE === "phase-production-build") throw e;
+    const kst = new Date(Date.now() + 9 * 3600_000);
+    const today = kst.toISOString().slice(0, 10);
+    return {
+      items: sortUpcomingFirst(withCustom([], today), today),
+      source: "unavailable",
+      month: kst.getUTCMonth() + 1,
+      today,
+      error: e instanceof Error ? e.message : String(e),
+    };
   }
 }
 

@@ -3,7 +3,7 @@ import FestivalCard from "@/components/FestivalCard";
 import Pagination from "@/components/Pagination";
 import RegionFestivalStatus from "@/components/RegionFestivalStatus";
 import { REGION_ORDER, regionsIn } from "@/lib/regions";
-import { getFestivals } from "@/lib/tourapi";
+import { getFestivalsSafe } from "@/lib/tourapi";
 import FestivalFilters, { type MonthOption } from "./FestivalFilters";
 
 const PAGE_SIZE = 16;
@@ -30,7 +30,7 @@ function lastDayOf(month: string) {
 
 export default async function FestivalResults({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const feed = await getFestivals();
+  const feed = await getFestivalsSafe();
   const { today } = feed;
 
   const months = monthOptions(today);
@@ -97,7 +97,11 @@ export default async function FestivalResults({ searchParams }: { searchParams: 
       ) : (
         <div className="rounded-2xl bg-soft py-16 text-center">
           <p className="text-3xl">🔍</p>
-          <p className="mt-3 text-sm text-muted">조건에 맞는 축제가 없어요. 지역이나 월을 바꿔 보세요.</p>
+          <p className="mt-3 text-sm text-muted">
+            {feed.source === "unavailable"
+              ? "지금 한국관광공사 축제 정보를 불러오지 못하고 있어요. 잠시 후 다시 확인해 주세요."
+              : "조건에 맞는 축제가 없어요. 지역이나 월을 바꿔 보세요."}
+          </p>
           <Link href="/festival" className="mt-4 inline-block rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white">
             필터 초기화
           </Link>

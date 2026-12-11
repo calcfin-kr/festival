@@ -5,7 +5,7 @@ import Carousel from "@/components/Carousel";
 import FestivalCard from "@/components/FestivalCard";
 import SectionHeader from "@/components/SectionHeader";
 import StatusBadge from "@/components/StatusBadge";
-import { getFestivalDetail, getFestivals } from "@/lib/tourapi";
+import { getFestivalDetail, getFestivalsSafe } from "@/lib/tourapi";
 import Gallery from "@/components/Gallery";
 import ShareButton from "@/components/ShareButton";
 
@@ -14,7 +14,7 @@ const telHref = (t: string) => `tel:${t.replace(/[^\d+]/g, "")}`;
 
 export default async function FestivalDetailView({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [f, feed] = await Promise.all([getFestivalDetail(id), getFestivals()]);
+  const [f, feed] = await Promise.all([getFestivalDetail(id), getFestivalsSafe()]);
   if (!f) notFound();
 
   const related = feed.items.filter((x) => x.region === f.region && x.id !== f.id).slice(0, 10);

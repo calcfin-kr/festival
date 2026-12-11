@@ -6,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import Pagination from "@/components/Pagination";
 import PlaceCard from "@/components/PlaceCard";
 import { searchPlaces } from "@/lib/places";
-import { getFestivals } from "@/lib/tourapi";
+import { getFestivalsSafe } from "@/lib/tourapi";
 
 export const metadata: Metadata = { title: "검색", robots: { index: false } };
 
@@ -54,7 +54,7 @@ async function SearchResults({ searchParams }: { searchParams: Promise<SP> }) {
 }
 
 async function Results({ q, page }: { q: string; page: number }) {
-  const [feed, places] = await Promise.all([getFestivals(), searchPlaces(q, page)]);
+  const [feed, places] = await Promise.all([getFestivalsSafe(), searchPlaces(q, page)]);
   const key = norm(q);
   const festivals = page === 1 ? feed.items.filter((f) => norm(f.title).includes(key) || norm(f.place).includes(key)) : [];
 
