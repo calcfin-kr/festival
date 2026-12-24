@@ -45,6 +45,7 @@ async function GuideBody({ params }: { params: Promise<{ slug: string }> }) {
         <p className="mt-2 text-muted">{g.summary}</p>
         <p className="mt-3 text-xs text-muted">
           글 · 축제로 편집부 · <time dateTime={g.date}>{g.date.replaceAll("-", ".")}</time>
+          {g.updated && <> · 고침 <time dateTime={g.updated}>{g.updated.replaceAll("-", ".")}</time></>}
         </p>
       </header>
 
@@ -84,6 +85,19 @@ async function GuideBody({ params }: { params: Promise<{ slug: string }> }) {
           축제 일정과 프로그램은 해마다, 또 날씨에 따라 바뀔 수 있어요. 가기 전에 축제 상세 페이지의 주최 측 연락처로 꼭 다시 확인하세요.
         </p>
       </div>
+
+      {g.sources && (
+        <section className="mb-8 text-sm">
+          <h2 className="font-bold text-ink">참고한 자료</h2>
+          <ul className="mt-2 space-y-1">
+            {g.sources.map((s) => (
+              <li key={s.href} className="ml-5 list-disc">
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-muted underline underline-offset-2 hover:text-ink">{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {g.links && (
         <nav aria-label="관련 메뉴" className="flex flex-wrap gap-2">
