@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import PageHeader from "@/components/PageHeader";
 import { findGuide, GUIDES } from "@/data/guides";
 
 export function generateStaticParams() {
@@ -19,7 +18,6 @@ export async function generateMetadata({ params }: PageProps<"/guide/[slug]">): 
 export default function GuidePage({ params }: PageProps<"/guide/[slug]">) {
   return (
     <main className="flex-1">
-      <PageHeader title="여행 가이드" crumbs={[{ label: "여행 가이드", href: "/guide" }]} />
       <Suspense fallback={<div className="mx-auto h-96 max-w-3xl animate-pulse px-4 py-8" />}>
         <GuideBody params={params} />
       </Suspense>
@@ -36,9 +34,14 @@ async function GuideBody({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-8">
+      <nav aria-label="현재 위치" className="mb-5 text-xs text-muted">
+        <Link href="/" className="hover:text-ink">홈</Link>
+        <span className="mx-1.5">›</span>
+        <Link href="/guide" className="hover:text-ink">여행 가이드</Link>
+      </nav>
       <header className="border-b border-line pb-5">
         <span aria-hidden className="text-4xl">{g.emoji}</span>
-        <h2 className="mt-2 text-2xl font-extrabold leading-snug text-ink md:text-3xl">{g.title}</h2>
+        <h1 className="mt-2 text-2xl font-extrabold leading-snug text-ink md:text-3xl">{g.title}</h1>
         <p className="mt-2 text-muted">{g.summary}</p>
         <p className="mt-3 text-xs text-muted">
           글 · 축제로 편집부 · <time dateTime={g.date}>{g.date.replaceAll("-", ".")}</time>
@@ -48,10 +51,26 @@ async function GuideBody({ params }: { params: Promise<{ slug: string }> }) {
       <div className="space-y-8 py-8 leading-relaxed text-ink/90">
         {g.sections.map((s) => (
           <section key={s.heading}>
-            <h3 className="text-lg font-bold text-ink md:text-xl">{s.heading}</h3>
+            <h2 className="text-lg font-bold text-ink md:text-xl">{s.heading}</h2>
             <div className="mt-3 space-y-3">
               {s.paragraphs.map((p, k) => <p key={k}>{p}</p>)}
             </div>
+            {s.table && (
+              <div className="mt-4 overflow-x-auto rounded-xl border border-line">
+                <table className="w-full min-w-[480px] text-left text-sm">
+                  <thead className="bg-soft text-ink">
+                    <tr>{s.table.head.map((h) => <th key={h} scope="col" className="px-4 py-3 font-bold">{h}</th>)}</tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {s.table.rows.map((r) => (
+                      <tr key={r[0]}>{r.map((c, k) => k === 0
+                        ? <th key={k} scope="row" className="px-4 py-3 align-top font-semibold text-ink">{c}</th>
+                        : <td key={k} className="px-4 py-3 align-top">{c}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
             {s.tips && (
               <ul className="mt-4 space-y-1.5 rounded-xl bg-soft p-4 text-sm">
                 {s.tips.map((t) => (
@@ -77,7 +96,7 @@ async function GuideBody({ params }: { params: Promise<{ slug: string }> }) {
       )}
 
       <section className="mt-10 border-t border-line pt-6">
-        <h3 className="text-base font-bold text-ink">다른 가이드</h3>
+        <h2 className="text-base font-bold text-ink">다른 가이드</h2>
         <ul className="mt-3 divide-y divide-line text-sm">
           {others.map((o) => (
             <li key={o.slug}>

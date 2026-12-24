@@ -9,6 +9,7 @@ import PlaceCard from "@/components/PlaceCard";
 import SectionHeader from "@/components/SectionHeader";
 import { categoryHref, findCategory } from "@/lib/experience";
 import { getPlaces } from "@/lib/places";
+import { NOINDEX } from "@/lib/seo";
 import { findMbti, MBTI_TRIPS } from "@/lib/themes";
 import { getFestivals } from "@/lib/tourapi";
 import MbtiGrid from "../../MbtiGrid";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/theme/mbti/[type]
   "use cache";
   const { type } = await params;
   const m = findMbti(type);
-  return m ? { title: `${m.type} 맞춤 여행 · ${m.title}`, description: m.desc } : { title: "MBTI 맞춤 여행" };
+  return m ? { title: `${m.type} 맞춤 여행 · ${m.title}`, description: m.desc, robots: NOINDEX } : { title: "MBTI 맞춤 여행", robots: NOINDEX };
 }
 
 export default function MbtiTypePage({ params }: PageProps<"/theme/mbti/[type]">) {

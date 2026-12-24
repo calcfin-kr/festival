@@ -7,6 +7,7 @@ import PlaceCard from "@/components/PlaceCard";
 import SectionHeader from "@/components/SectionHeader";
 import { getLocalSpots } from "@/lib/places";
 import { AREAS, findArea } from "@/lib/regions";
+import { NOINDEX } from "@/lib/seo";
 
 export function generateStaticParams() {
   return AREAS.map((a) => ({ area: a.slug }));
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: PageProps<"/experience/area/[
   const { area } = await params;
   const a = findArea(area);
   return a
-    ? { title: `${a.name} 추천 관광지`, description: `${a.regions.join("·")}의 대표 관광지를 둘러보세요.` }
-    : { title: "권역별 추천 관광지" };
+    ? { title: `${a.name} 추천 관광지`, description: `${a.regions.join("·")}의 대표 관광지를 둘러보세요.`, robots: NOINDEX }
+    : { title: "권역별 추천 관광지", robots: NOINDEX };
 }
 
 export default function AreaPage({ params }: PageProps<"/experience/area/[area]">) {

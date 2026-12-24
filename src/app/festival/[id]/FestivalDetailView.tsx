@@ -5,9 +5,11 @@ import Carousel from "@/components/Carousel";
 import FestivalCard from "@/components/FestivalCard";
 import SectionHeader from "@/components/SectionHeader";
 import StatusBadge from "@/components/StatusBadge";
+import { findFestivalNote, fixFestivalText } from "@/data/festivalNotes";
 import { getFestivalDetail, getFestivalsSafe } from "@/lib/tourapi";
 import Gallery from "@/components/Gallery";
 import ShareButton from "@/components/ShareButton";
+import FestivalNoteBox from "./FestivalNoteBox";
 
 const fmt = (d: string) => d.replaceAll("-", ".");
 const telHref = (t: string) => `tel:${t.replace(/[^\d+]/g, "")}`;
@@ -20,6 +22,7 @@ export default async function FestivalDetailView({ params }: { params: Promise<{
   const related = feed.items.filter((x) => x.region === f.region && x.id !== f.id).slice(0, 10);
   const hasMap = f.lat && f.lng;
   const mapName = encodeURIComponent(f.eventPlace || f.title);
+  const note = findFestivalNote(id);
   const contact = f.tel || f.sponsorTel;
 
   return (
@@ -91,9 +94,10 @@ export default async function FestivalDetailView({ params }: { params: Promise<{
 
         {/* 본문 */}
         <div className="mt-10 max-w-3xl space-y-10">
-          <TextBlock title="행사 소개" text={f.overview} />
-          <TextBlock title="행사 내용" text={f.program} />
-          <TextBlock title="부대 행사" text={f.subEvent} />
+          {note && <FestivalNoteBox note={note} />}
+          <TextBlock title="행사 소개" text={fixFestivalText(id, f.overview)} />
+          <TextBlock title="행사 내용" text={fixFestivalText(id, f.program)} />
+          <TextBlock title="부대 행사" text={fixFestivalText(id, f.subEvent)} />
           <p className="rounded-xl bg-soft px-4 py-3 text-xs leading-relaxed text-muted">
             {f.source === "custom" ? "축제로가 주최 측 안내를 바탕으로 직접 등록한 정보예요." : "축제 정보 출처: 한국관광공사 TourAPI."} 일정·요금은 주최 측 사정으로 바뀔 수 있으니 방문 전 공식 안내를 확인하세요.
           </p>

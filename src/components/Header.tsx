@@ -5,6 +5,7 @@ import { useState } from "react";
 import { NAV, SITE } from "@/lib/site";
 
 const UTIL_LINKS = [
+  { href: "/about", label: "축제로 소개" },
   { href: "/guide", label: "여행 가이드" },
   { href: "/notice", label: "공지사항" },
   { href: "/contact", label: "문의하기" },

@@ -8,15 +8,16 @@ import Gallery from "@/components/Gallery";
 import SectionHeader from "@/components/SectionHeader";
 import ShareButton from "@/components/ShareButton";
 import { getPlaceDetail } from "@/lib/places";
+import { NOINDEX } from "@/lib/seo";
 import { getFestivalsSafe } from "@/lib/tourapi";
 
 export async function generateMetadata({ params }: PageProps<"/place/[id]">): Promise<Metadata> {
   "use cache";
   const { id } = await params;
   const p = await getPlaceDetail(id).catch(() => null);
-  if (!p) return { title: "여행 정보" };
+  if (!p) return { title: "여행 정보", robots: NOINDEX };
   const description = (p.overview ?? `${p.place}의 ${p.typeLabel}`).replace(/\s+/g, " ").slice(0, 120);
-  return { title: p.title, description, openGraph: { title: p.title, description, images: p.images[0] ? [p.images[0].url] : undefined } };
+  return { title: p.title, description, robots: NOINDEX, openGraph: { title: p.title, description, images: p.images[0] ? [p.images[0].url] : undefined } };
 }
 
 export default function PlacePage({ params }: PageProps<"/place/[id]">) {

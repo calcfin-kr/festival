@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { findFestivalNote } from "@/data/festivalNotes";
+import { INDEX_ALL_FESTIVALS, NOINDEX } from "@/lib/seo";
 import { getFestivalDetail } from "@/lib/tourapi";
 import FestivalDetailView from "./FestivalDetailView";
 
@@ -7,11 +9,14 @@ export async function generateMetadata({ params }: PageProps<"/festival/[id]">):
   "use cache";
   const { id } = await params;
   const f = await getFestivalDetail(id).catch(() => null);
-  if (!f) return { title: "축제 정보" };
-  const description = (f.overview ?? `${f.place}에서 열리는 축제`).replace(/\s+/g, " ").slice(0, 120);
+  if (!f) return { title: "축제 정보", robots: NOINDEX };
+  const note = findFestivalNote(id);
+  const description = (note?.summary ?? f.overview ?? `${f.place}에서 열리는 축제`).replace(/\s+/g, " ").slice(0, 120);
   return {
     title: f.title,
     description,
+    // 해설이 없는 축제는 공공데이터만 있는 페이지라 검색에서 제외
+    robots: note || INDEX_ALL_FESTIVALS ? undefined : NOINDEX,
     openGraph: { title: f.title, description, images: f.images[0] ? [f.images[0].url] : undefined },
   };
 }

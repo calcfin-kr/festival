@@ -323,7 +323,7 @@ export function pickUrl(...vals: (string | undefined)[]) {
 /** cpyrhtDivCd(Type1, Type3 …) → "공공누리 제1유형" */
 export const licenseLabel = (c?: string) => (c?.match(/Type(\d)/i) ? `공공누리 제${c.match(/Type(\d)/i)![1]}유형` : undefined);
 
-/** 축제 상세 (공통정보 + 소개정보 + 이미지). 없는 ID면 null. 1시간 캐시 */
+/** 축제 상세 (공통정보 + 소개정보 + 이미지). 없는 ID면 null. 하루 캐시 (cacheLife "tour") */
 export async function getFestivalDetail(id: string): Promise<FestivalDetail | null> {
   "use cache";
 

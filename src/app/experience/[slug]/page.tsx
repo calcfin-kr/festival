@@ -7,6 +7,7 @@ import PhotoFill from "@/components/PhotoFill";
 import { categoryPhoto, EXPERIENCE_CATEGORIES, findCategory } from "@/lib/experience";
 import { getPlaces } from "@/lib/places";
 import { REGION_ORDER } from "@/lib/regions";
+import { NOINDEX } from "@/lib/seo";
 import CategoryNav from "../CategoryNav";
 import RegionSelect from "../RegionSelect";
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/experience/[slug]
   "use cache";
   const { slug } = await params;
   const cat = findCategory(slug);
-  return cat ? { title: `${cat.label} · 체험·여행정보`, description: `${cat.desc} 정보를 지역별로 찾아보세요.` } : { title: "체험·여행정보" };
+  return cat ? { title: `${cat.label} · 체험·여행정보`, description: `${cat.desc} 정보를 지역별로 찾아보세요.`, robots: NOINDEX } : { title: "체험·여행정보", robots: NOINDEX };
 }
 
 export default function ExperienceCategoryPage({ params, searchParams }: PageProps<"/experience/[slug]">) {
